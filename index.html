@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b10">
+  <title>Security Alert</title>
+  <style>
+    :root { color-scheme: dark; --red:#ff344f; --green:#42f59b; }
+    * { box-sizing: border-box; }
+    body {
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      padding:24px; background:
+      radial-gradient(ellipse at 50% 0%, #3b101b 0%, transparent 55%), #080b10;
+      color:#f5f7fb; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .panel {
+      width:min(720px,100%); border:1px solid #642331; border-radius:18px;
+      background:rgba(13,17,24,.96); box-shadow:0 20px 80px #000a, 0 0 45px #ff344f18;
+      overflow:hidden;
+    }
+    .bar { padding:13px 18px; background:#171c25; border-bottom:1px solid #303744;
+      display:flex; align-items:center; gap:8px; color:#aab3c2; font-size:12px; }
+    .dot { width:9px;height:9px;border-radius:50%;background:#ff5368; }
+    main { padding:clamp(24px,6vw,52px); text-align:center; }
+    .badge { display:inline-block; padding:7px 12px; border:1px solid #78303d;
+      border-radius:999px; color:#ff8796; font-size:11px; letter-spacing:2px; }
+    h1 { color:var(--red); font-size:clamp(30px,7vw,54px); line-height:1.08;
+      margin:24px 0 12px; text-shadow:0 0 24px #ff344f55; }
+    .sub { color:#b7c0ce; font-size:14px; line-height:1.7; }
+    .meter { height:8px; background:#242b36; border-radius:20px; overflow:hidden; margin:30px 0 12px; }
+    .fill { height:100%; width:0; background:linear-gradient(90deg,#ff344f,#ff9a56);
+      border-radius:20px; transition:width .25s ease; }
+    .percent { color:#ff8796; font-size:12px; text-align:right; }
+    .log { text-align:left; background:#080c12; border:1px solid #242d39;
+      border-radius:12px; padding:16px; min-height:116px; margin-top:24px;
+      color:#aeb9c8; font-size:12px; line-height:1.9; }
+    .log span { color:var(--green); }
+    .reveal { display:none; margin-top:26px; padding:22px 16px;
+      border:1px solid #267a55; border-radius:12px; background:#0d2119; }
+    .reveal h2 { color:var(--green); margin:0 0 10px; font-size:clamp(24px,5vw,34px); }
+    .reveal p { color:#c5d8ce; margin:0; line-height:1.7; font-size:14px; }
+    .foot { color:#647082; font-size:11px; margin-top:24px; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <section class="panel" aria-live="polite">
+    <div class="bar"><i class="dot"></i><i class="dot" style="background:#ffbd4a"></i>
+      <i class="dot" style="background:#42d392"></i><span>SECURITY CONSOLE / SIMULATION</span></div>
+    <main>
+      <div class="badge">⚠ SECURITY NOTICE</div>
+      <h1 id="headline">YOU HAVE BEEN HACKED!</h1>
+      <p class="sub" id="description">Unusual activity detected. Running a simulated security scan…</p>
+      <div class="meter"><div class="fill" id="fill"></div></div>
+      <div class="percent" id="percent">0%</div>
+      <div class="log" id="log">
+        <div>&gt; Initializing visual simulation…</div>
+        <div>&gt; Preparing diagnostic display…</div>
+      </div>
+      <div class="reveal" id="reveal">
+        <h2>😂 JUST A PRANK!</h2>
+        <p>Your device is fine. This page only displayed an animation.<br>
+        No files, camera, microphone, passwords, or device data were accessed.</p>
+      </div>
+      <div class="foot">VISUAL PRANK ONLY · NO DEVICE ACCESS</div>
+    </main>
+  </section>
+  <script>
+    const steps = [
+      "Starting simulated scan…",
+      "Checking imaginary security levels…",
+      "Analyzing demo system status…",
+      "Almost done…"
+    ];
+    const fill = document.getElementById("fill");
+    const percent = document.getElementById("percent");
+    const log = document.getElementById("log");
+    let progress = 0, step = 0;
+    const timer = setInterval(() => {
+      progress = Math.min(progress + Math.floor(Math.random() * 9) + 5, 100);
+      fill.style.width = progress + "%";
+      percent.textContent = progress + "%";
+      if (progress >= step * 25 && step < steps.length) {
+        const line = document.createElement("div");
+        line.innerHTML = "&gt; <span>" + steps[step] + "</span>";
+        log.appendChild(line);
+        step++;
+      }
+      if (progress >= 100) {
+        clearInterval(timer);
+        setTimeout(() => {
+          document.getElementById("headline").textContent = "YOU'RE SAFE!";
+          document.getElementById("headline").style.color = "var(--green)";
+          document.getElementById("description").textContent = "The simulated scan is complete.";
+          document.getElementById("reveal").style.display = "block";
+        }, 700);
+      }
+    }, 650);
+  </script>
+</body>
+</html>
